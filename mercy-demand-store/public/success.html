@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you — Mercy Demand</title>
+<style>
+ body{margin:0;background:#0b0b0b;color:#eee;font-family:Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.5}
+ .wrap{max-width:720px;margin:0 auto;padding:28px}
+ h1{color:#d4af37}
+ .key{font-family:Consolas,monospace;background:#000;border:1px solid #3a3220;color:#f0d77a;padding:12px;border-radius:8px;word-break:break-all;font-size:18px}
+ a{color:#d4af37}
+ #status{color:#bbb}
+</style></head>
+<body><div class="wrap">
+<h1>Thank you for buying Mercy Demand</h1>
+<p id="status">Preparing your license key…</p>
+<div id="keys"></div>
+<p>We have also emailed your key to <span id="email"></span>. Open Mercy Demand,
+ click <strong>Enter license key</strong>, and paste it to activate this computer.</p>
+<p><a href="/mercy-demand/manage.html">Manage your subscription</a></p>
+</div>
+<script>
+ const sid = new URLSearchParams(location.search).get('session_id');
+ const status = document.getElementById('status');
+ async function poll(n) {
+   if (!sid) { status.textContent = 'Missing session id.'; return; }
+   try {
+     const r = await fetch('api/license?session_id=' + encodeURIComponent(sid));
+     const j = await r.json();
+     if (j.status === 'ready') {
+       status.textContent = j.plan + ' license — one computer:';
+       document.getElementById('keys').innerHTML =
+         j.licenses.map((l) => '<p class="key">' + l.key + '</p>').join('');
+       document.getElementById('email').textContent = j.email || 'your email';
+       return;
+     }
+   } catch (e) {}
+   if (n < 10) setTimeout(() => poll(n + 1), 1500);
+   else status.textContent = 'Still preparing — please check your email in a minute.';
+ }
+ poll(0);
+</script>
+</body></html>

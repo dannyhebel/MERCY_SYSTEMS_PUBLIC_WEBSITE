@@ -1,0 +1,39 @@
+Hello,
+
+Here is your free {{TRIAL_DAYS}}-day Mercy Demand trial key (by Mercy Systems).
+Mercy Demand - Powered by HSES v2.1. No credit card is needed.
+
+Note: Mercy Demand also has a free tier that needs no key - unlimited scans that
+show only the number of issues found. This trial key unlocks the full paid report
+and fix generation for {{TRIAL_DAYS}} days.
+
+YOUR TRIAL KEY (one computer)
+  {{TRIAL_KEY}}
+
+Trial ends: {{TRIAL_END}}
+(The {{TRIAL_DAYS}} days start when this key is issued.)
+
+1. DOWNLOAD (Windows)
+   {{DOWNLOAD_PAGE}}
+
+2. ACTIVATE
+   Open Mercy Demand, click "Enter license key", and paste the trial key.
+
+When the trial ends, Mercy Demand returns to the free tier (count-only) until you
+buy a license. You can buy at any time:
+  {{BUY_URL}}
+
+One trial per email address and per computer, please.
+License Agreement (Version {{AGREEMENT_VERSION}}): {{LICENSE_URL}}
+Privacy Policy: {{PRIVACY_URL}}
+
+Mercy Demand is for authorized security testing only - test only systems you own
+or have explicit written permission to test. Unauthorized use is prohibited and
+may be illegal.
+
+Questions or support: {{SUPPORT_EMAIL}}
+
+If you did not request this trial, you can ignore this email.
+
+Mercy Systems
+mercysystems.com

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy Mercy Demand — Powered by HSES v2.1</title>
+<style>
+ body{margin:0;background:#0b0b0b;color:#eee;font-family:Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.5}
+ .wrap{max-width:960px;margin:0 auto;padding:28px}
+ h1{color:#d4af37;font-size:30px;margin:0}
+ .tag{color:#bbb;margin:4px 0 20px}
+ .note{background:#14130c;border:1px solid #3a3220;padding:14px 16px;border-radius:8px;margin:18px 0}
+ .plans{display:flex;gap:18px;flex-wrap:wrap}
+ .plan{flex:1;min-width:240px;background:#121212;border:1px solid #333;border-radius:10px;padding:20px}
+ .plan h2{color:#d4af37;margin:0 0 6px;font-size:22px}
+ .price{font-size:28px;font-weight:bold;margin:8px 0}
+ .per{color:#aaa;font-size:16px}
+ button{background:#d4af37;color:#111;border:0;border-radius:8px;padding:12px 16px;font-size:17px;font-weight:bold;cursor:pointer;width:100%}
+ button:disabled{opacity:.5;cursor:not-allowed}
+ .free{background:#101510;border:1px solid #2c3a2c}
+ label{display:block;margin:16px 0}
+ a{color:#d4af37}
+ #msg{min-height:22px;color:#ff8a80;margin-top:10px}
+</style></head>
+<body><div class="wrap">
+<h1>Mercy Demand</h1>
+<div class="tag">Powered by HSES v2.1 — Windows desktop security testing for sites you own.</div>
+
+<div class="note free">
+ <strong>Free tier — no license needed.</strong> Unlimited scans that show only the
+ number of issues found. Download and use it with no account.
+</div>
+
+<div class="plans">
+ <div class="plan"><h2>Monthly</h2><div class="price">$59<span class="per"> / month</span></div>
+  <p>Full report + fixes. Cancel anytime.</p>
+  <button data-plan="monthly">Buy Monthly</button></div>
+ <div class="plan"><h2>Annual</h2><div class="price">$590<span class="per"> / year</span></div>
+  <p>Full report + fixes. Two months free vs monthly.</p>
+  <button data-plan="annual">Buy Annual</button></div>
+ <div class="plan"><h2>One-time</h2><div class="price">$1,490<span class="per"> perpetual</span></div>
+  <p>Perpetual license for the current major version.</p>
+  <button data-plan="perpetual">Buy One-time</button></div>
+</div>
+
+<label><input type="checkbox" id="agree"> I have read and accept the
+ <a href="/mercy-demand/license.html" target="_blank">License Agreement</a> and understand
+ Mercy Demand is for authorized testing of systems I own or may test.</label>
+
+<div id="msg"></div>
+<p>One license per computer (machine-bound). Any email is accepted.
+ Already bought? <a href="/mercy-demand/manage.html">Manage your subscription</a>.</p>
+</div>
+<script>
+ const msg = document.getElementById('msg');
+ const agree = document.getElementById('agree');
+ const params = new URLSearchParams(location.search);
+ document.querySelectorAll('button[data-plan]').forEach((b) => {
+   b.addEventListener('click', async () => {
+     msg.textContent = '';
+     if (!agree.checked) { msg.textContent = 'Please accept the License Agreement first.'; return; }
+     b.disabled = true;
+     try {
+       const body = { plan: b.dataset.plan, agreed: true };
+       const t = params.get('trial'); if (t) body.trial_license_id = t;
+       const r = await fetch('api/create-checkout-session', {
+         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+       const j = await r.json();
+       if (j.url) { location.href = j.url; } else { msg.textContent = j.error || 'Could not start checkout.'; b.disabled = false; }
+     } catch (e) { msg.textContent = 'Network error. Please try again.'; b.disabled = false; }
+   });
+ });
+</script>
+</body></html>

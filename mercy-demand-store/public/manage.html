@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage your Mercy Demand subscription</title>
+<style>
+ body{margin:0;background:#0b0b0b;color:#eee;font-family:Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.5}
+ .wrap{max-width:640px;margin:0 auto;padding:28px}h1{color:#d4af37}
+ input{width:100%;padding:11px;margin:6px 0 16px;font-size:16px;background:#111;color:#eee;border:1px solid #444;border-radius:8px}
+ button{background:#d4af37;color:#111;border:0;border-radius:8px;padding:12px 16px;font-size:17px;font-weight:bold;cursor:pointer}
+ a{color:#d4af37}#msg{min-height:22px;color:#ff8a80;margin-top:12px}
+</style></head>
+<body><div class="wrap">
+<h1>Manage your subscription</h1>
+<p>Update payment details, download invoices, or cancel. Sign in with your checkout
+ email and one of your license keys.</p>
+<label>Checkout email<input id="email" type="email" autocomplete="email"></label>
+<label>License key<input id="key" type="text"></label>
+<button id="go">Open billing portal</button>
+<div id="msg"></div>
+</div>
+<script>
+ const msg = document.getElementById('msg');
+ document.getElementById('go').addEventListener('click', async () => {
+   msg.textContent = '';
+   const email = document.getElementById('email').value.trim();
+   const key = document.getElementById('key').value.trim();
+   try {
+     const r = await fetch('api/billing-portal', { method: 'POST',
+       headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, license_key: key }) });
+     const j = await r.json();
+     if (j.url) { location.href = j.url; return; }
+     msg.textContent = j.error || 'Could not open the billing portal.';
+     if (j.portal_login_url) msg.innerHTML += ' <a href="' + j.portal_login_url + '">Use the email sign-in link instead.</a>';
+   } catch (e) { msg.textContent = 'Network error. Please try again.'; }
+ });
+</script>
+</body></html>
