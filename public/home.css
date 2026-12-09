@@ -1,0 +1,84 @@
+.cespy{padding:64px 0 30px}
+.cespy-panel{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;border:1px solid var(--line);border-top:3px solid #d9ad5c;background:linear-gradient(150deg,#1a1710,#111 55%,#0e0d0b);border-radius:6px;padding:52px 56px;box-shadow:0 24px 80px #000a}
+.kicker{text-transform:uppercase;letter-spacing:.2em;font-size:13px;font-weight:700;color:var(--gold);margin:0 0 14px}
+.cespy h2{margin:0;font-size:76px;line-height:1;letter-spacing:-.02em;font-weight:800}
+.cespy h2 span{color:var(--gold)}
+.cespy-full{margin:12px 0 22px;font-size:22px;color:#e8e2d4;font-weight:600}
+.cespy-lead{font-size:19px;line-height:1.65;color:#d6d2c9;margin:0 0 26px;max-width:600px}
+.install{display:flex;align-items:center;gap:14px;background:#070707;border:1px solid #3d3627;border-radius:5px;padding:14px 20px;font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:19px;color:#f4dca5;margin:0 0 26px;max-width:520px}
+.install .prompt{color:#8d877a}
+.cespy-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cespy-actions .button{font-size:17px;padding:14px 26px}
+.cespy-side{border-left:1px solid var(--line);padding-left:40px}
+.cespy-side h3{margin:0 0 18px;font-size:22px;line-height:1.3}
+.wins{list-style:none;margin:0;padding:0}
+.wins li{position:relative;padding:14px 0 14px 26px;border-top:1px solid #2a261e;font-size:16px;line-height:1.55;color:#c9c5bc}
+.wins li:before{content:"◆";position:absolute;left:0;top:14px;color:var(--gold);font-size:12px}
+.wins strong{display:block;color:#f6f3ed;font-size:17px}
+.wins .tag{color:var(--gold);font-size:14px;font-weight:600}
+.products2{padding:40px 0 20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-top:2px solid #be9650;background:linear-gradient(160deg,#16140f,#111 60%);border-radius:4px;padding:32px 30px 30px}
+.cat{display:inline-block;align-self:flex-start;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:700;color:#1a1408;background:var(--gold);padding:4px 12px;border-radius:3px;margin-bottom:22px}
+.card-id{display:flex;align-items:center;gap:16px;margin-bottom:18px;min-height:72px}
+.card-id img{width:68px;height:68px;border-radius:12px;object-fit:cover}
+.card-id h3{margin:0;font-size:24px;line-height:1.2}
+.card p.desc{margin:0 0 22px;color:#c9c5bc;font-size:16px;line-height:1.6;flex:1}
+.card .price-line{margin:0 0 20px;color:#e8e2d4;font-size:15px}
+.card .price-line b{color:var(--gold);font-size:20px}
+.card .button{align-self:flex-start}
+.apps{padding:40px 0 70px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.app{display:flex;gap:22px;align-items:center;border:1px dashed #4a3f2b;border-radius:4px;background:#0f0e0c;padding:24px 28px}
+.app img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none}
+.app h3{margin:0 0 4px;font-size:22px}
+.app .plat{margin:0 0 8px;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:700}
+.app p.desc{margin:0 0 10px;color:#b5b3ad;font-size:15px;line-height:1.55}
+.sub-note{color:#a9a59c;font-size:15px;margin:-20px 0 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-logo{width:48px;height:48px;border-radius:11px;flex:none;display:block}
+.brand-text{display:block}
+.cespy{padding:44px 0 30px}
+
+.footer-top .brand-logo{width:40px;height:40px;border-radius:9px}
+.footer-top .brand{gap:12px}
+.cespy-panel>div{min-width:0}
+.install{overflow-x:auto;white-space:nowrap}
+.cespy-actions .text-link{font-weight:600}
+@media(max-width:1080px){
+.cespy-panel{padding:40px 36px;gap:36px}
+.cespy h2{font-size:64px}
+.grid3{grid-template-columns:repeat(2,1fr)}
+.grid3 .card:last-child{grid-column:1/-1}
+}
+@media(max-width:900px){
+.cespy-panel{grid-template-columns:1fr}
+.cespy-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:30px}
+}
+@media(max-width:860px){.nav-links>.button{text-align:center}}
+@media(max-width:760px){
+.cespy{padding:28px 0 16px}
+.cespy-panel{padding:30px 22px;gap:28px}
+.cespy h2{font-size:56px}
+.cespy-full{font-size:18px;margin:10px 0 18px}
+.cespy-lead{font-size:16.5px}
+.install{font-size:15px;padding:12px 14px;gap:10px}
+.cespy-actions .button{width:100%;justify-content:center;text-align:center}
+.cespy-side h3{font-size:19px}
+.grid3,.grid2{grid-template-columns:1fr}
+.grid3 .card:last-child{grid-column:auto}
+.products2{padding:28px 0 10px}
+.card{padding:26px 22px}
+.card-id{min-height:0}
+.apps{padding:28px 0 50px}
+.app{flex-direction:column;align-items:flex-start;padding:22px}
+.brand-logo{width:40px;height:40px;border-radius:9px}
+.brand{gap:10px}
+.sub-note{margin-top:-10px}
+}
+@media(max-width:400px){
+.brand{font-size:14px;letter-spacing:.09em}.brand small{font-size:7px;letter-spacing:.2em}
+.cespy h2{font-size:48px}
+.install{font-size:14px}
+}
+.project-card p.eyebrow{flex:none}
