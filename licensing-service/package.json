@@ -5,7 +5,7 @@
   "description": "Stripe -> Keygen -> Brevo licensing webhook service for Mercy Systems DeepScan & Resolve (DigitalOcean App Platform service)",
   "main": "src/server.js",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node src/server.js",
