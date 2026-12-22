@@ -1,0 +1,125 @@
+--- .licensing.py.orig	2026-12-22 11:26:01.798468352 -0500
++++ /workspace/mercy_deepscan_resolve/mercy_verify/licensing.py	2026-12-22 11:26:01.818468264 -0500
+@@ -311,6 +311,22 @@
+     return "deepscan"
+ 
+ 
++TERMINAL_REJECTION_CODES = ("SUSPENDED", "EXPIRED", "REVOKED", "BANNED")
++
++
++def _invalidate_cached_online_license(license_key: str, code: str) -> None:
++    """Drop the locally cached online license when Keygen reports it suspended, expired, or revoked."""
++    store = _load_store()
++    if not store or store.get("mode") != "keygen_online":
++        return
++    if str(store.get("license_key", "")).strip() != license_key:
++        return
++    try:
++        get_license_path().unlink()
++    except FileNotFoundError:
++        pass
++
++
+ def activate_online(license_key: str) -> LicenseStatus:
+     """Validate a Keygen subscription key, activate this machine if needed, and cache locally."""
+     key = (license_key or "").strip()
+@@ -360,6 +376,8 @@
+ 
+     if not meta.get("valid") or not data:
+         detail = meta.get("detail") or code or "License validation failed."
++        if code.upper() in TERMINAL_REJECTION_CODES:
++            _invalidate_cached_online_license(key, code)
+         raise LicenseError(f"License key rejected ({code or 'INVALID'}): {detail}")
+ 
+     attrs = data.get("attributes") or {}
+@@ -455,6 +473,23 @@
+         tier = str(store.get("tier", "deepscan")).lower()
+         expiry = store.get("expires_at")
+         exp_dt = _parse_iso(expiry)
++
++        # Opportunistic online check (throttled) so a suspended/cancelled subscription is
++        # picked up before the 7-day offline grace window ends. Network failures keep the grace.
++        refreshed = _refresh_online_if_due(store, now)
++        if refreshed is not None:
++            return refreshed
++        store = _load_store()
++        if store is None:
++            return LicenseStatus(
++                active=False,
++                tier="unlicensed",
++                mode="none",
++                message="This license is no longer active. Please check your subscription or re-activate.",
++            )
++        tier = str(store.get("tier", "deepscan")).lower()
++        expiry = store.get("expires_at")
++        exp_dt = _parse_iso(expiry)
+         if exp_dt is not None and exp_dt <= now:
+             return LicenseStatus(
+                 active=False,
+@@ -516,6 +551,66 @@
+     )
+ 
+ 
++ONLINE_RECHECK_SECONDS = int(os.environ.get("MERCY_VERIFY_LICENSE_RECHECK_SECONDS", "") or 6 * 3600)
++
++
++def _refresh_online_if_due(store: Dict[str, Any], now: datetime) -> Optional[LicenseStatus]:
++    """Re-validate a cached online license with Keygen at most once per ONLINE_RECHECK_SECONDS.
++
++    Returns a LicenseStatus when the check changed the outcome (rejected or refreshed),
++    or None to continue with the cached record (check not due, or server unreachable).
++    """
++    key = str(store.get("license_key") or "").strip()
++    if not key:
++        return None
++    checked = _parse_iso(store.get("last_online_check") or store.get("validated_at"))
++    if checked is not None and (now - checked).total_seconds() < ONLINE_RECHECK_SECONDS:
++        return None
++    fingerprint = get_machine_fingerprint()
++    try:
++        res = _keygen_request(
++            "POST",
++            "/licenses/actions/validate-key",
++            {"meta": {"key": key, "scope": {"fingerprint": fingerprint}}},
++        )
++    except LicenseError as exc:
++        if "Could not reach license server" in str(exc):
++            return None
++        # Server answered with an error (e.g. 404 license revoked/deleted).
++        if "(404)" in str(exc):
++            _invalidate_cached_online_license(key, "REVOKED")
++            return LicenseStatus(active=False, tier="unlicensed", mode="keygen_online",
++                                 message=f"License is no longer valid: {exc}")
++        return None
++    meta = res.get("meta") or {}
++    code = str(meta.get("code", "")).upper()
++    if meta.get("valid"):
++        data = res.get("data") or {}
++        attrs = data.get("attributes") or {}
++        updated = dict(store)
++        updated["last_online_check"] = _iso_utc(now)
++        updated["validated_at"] = _iso_utc(now)
++        updated["grace_expires_at"] = _iso_utc(now + timedelta(days=OFFLINE_GRACE_DAYS))
++        if attrs.get("expiry"):
++            updated["expires_at"] = attrs.get("expiry")
++        if data:
++            updated["tier"] = _resolve_keygen_tier(data)
++        _save_store(updated)
++        return None
++    if code in TERMINAL_REJECTION_CODES:
++        _invalidate_cached_online_license(key, code)
++        reasons = {
++            "SUSPENDED": "This license has been suspended (subscription cancelled or paused).",
++            "EXPIRED": "This subscription license has expired.",
++            "REVOKED": "This license has been revoked.",
++            "BANNED": "This license has been banned.",
++        }
++        return LicenseStatus(active=False, tier="unlicensed", mode="keygen_online",
++                             license_id=store.get("license_id"),
++                             message=reasons.get(code, f"License rejected ({code})."))
++    return None
++
++
+ def require_feature(feature: str) -> LicenseStatus:
+     """Enforce that the active license permits the requested feature ('deepscan' or 'resolve')."""
+     feat = feature.lower().strip()

@@ -1,0 +1,45 @@
+{
+  "keygen": {
+    "api_url": "https://api.keygen.sh",
+    "account_id": "7fa9b5e6-2134-4fdd-bc18-b3218c2d0f06",
+    "product_id": "fb714fbc-5df5-4938-a5b2-7dc220c5ba60"
+  },
+  "plans": {
+    "deepscan_monthly": {
+      "name": "DeepScan Monthly",
+      "price_label": "$199/month",
+      "tier": "deepscan",
+      "billing": "monthly",
+      "policy_id": "f4f58622-ecf7-4b4a-b181-dfd7638f124b",
+      "live_price_id": "price_1UpViyBfrlpQFrU7EGHw4wOX",
+      "live_payment_link_id": "plink_1UpVj6BfrlpQFrU7uvYd3Jp3"
+    },
+    "deepscan_annual": {
+      "name": "DeepScan Annual",
+      "price_label": "$1,990/year",
+      "tier": "deepscan",
+      "billing": "annual",
+      "policy_id": "3f2b530f-afe7-4cf0-97de-0239c74171d8",
+      "live_price_id": "price_1UpVizBfrlpQFrU7UZ4Lh6dz",
+      "live_payment_link_id": "plink_1UpVj8BfrlpQFrU7b4ApP0mU"
+    },
+    "suite_monthly": {
+      "name": "DeepScan + Resolve Suite Monthly",
+      "price_label": "$499/month",
+      "tier": "suite",
+      "billing": "monthly",
+      "policy_id": "f4368543-5a0e-42e8-9c2c-38fcaac8c9b3",
+      "live_price_id": "price_1UpVj1BfrlpQFrU7Rw1FRr5S",
+      "live_payment_link_id": "plink_1UpVj9BfrlpQFrU7T0vS0HkO"
+    },
+    "suite_annual": {
+      "name": "DeepScan + Resolve Suite Annual",
+      "price_label": "$4,990/year",
+      "tier": "suite",
+      "billing": "annual",
+      "policy_id": "7446b816-8e84-46af-9482-144de2b23ff3",
+      "live_price_id": "price_1UpVj2BfrlpQFrU7iGyvZjHB",
+      "live_payment_link_id": "plink_1UpVjBBfrlpQFrU7qDafxTTa"
+    }
+  }
+}
