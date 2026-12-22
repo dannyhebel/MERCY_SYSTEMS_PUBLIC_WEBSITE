@@ -1,0 +1,402 @@
+{
+  "run": "e2e-1797956915457",
+  "binary": "/workspace/mercy_deepscan_resolve/releases/v1.0.0/mercy-verify-linux-x86_64",
+  "results": [
+    {
+      "plan": "all",
+      "step": "webhook with wrong signature rejected (HTTP 400)",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "checkout -> Keygen license created",
+      "ok": true,
+      "detail": "HTTP 200, action=license_created, license=ad7935b1-6277-49cc-941e-93e799da2b36"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "license is under the correct policy",
+      "ok": true,
+      "detail": "policy=f4f58622-ecf7-4b4a-b181-dfd7638f124b expected=f4f58622-ecf7-4b4a-b181-dfd7638f124b (DeepScan Monthly)"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "license metadata stores Stripe ids, email, tier",
+      "ok": true,
+      "detail": "tier=deepscan, sub=sub_test_e2e-1797956915457_deepscan_monthly"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "Brevo email payload captured (sink) with key, plan, activation command",
+      "ok": true,
+      "detail": "subject=\"Your DeepScan Monthly license key - Mercy Systems\", to=licensing-test+deepscan_monthly@example.com, sender=danny@mercysystems.com"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "duplicate webhook replay does not mint a second key or resend email",
+      "ok": true,
+      "detail": "action=duplicate_ignored, licenses for session=1, emails=1"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "compiled binary: license activate",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: deepscan Mode: keygen_online Customer: DeepScan Monthly - licensing-test+deepscan_monthly@example.com Expires: 2027-01-21T16:28:36.396Z Grace End: 2026-12-29T16:28:38Z"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "compiled binary: license status shows tier deepscan",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: deepscan Mode: keygen_online Customer: DeepScan Monthly - licensing-test+deepscan_monthly@example.com Expires: 2027-01-21T16:28:36.396Z Grace End: 2026-12-29T16:28:38Z Detail: Licensed (d"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "compiled binary: deepscan allowed",
+      "ok": true,
+      "detail": "exit=1 "
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "compiled binary: resolve blocked for DeepScan tier",
+      "ok": true,
+      "detail": "exit=2 mercy-verify resolve: license error: Resolve requires a DeepScan + Resolve Suite or Enterprise license (current tier: deepscan)."
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "renewal -> Keygen expiry extended",
+      "ok": true,
+      "detail": "before=2027-01-21T16:28:36.396Z after=2027-02-20T16:28:36.396Z (+30.00 days, policy duration 30 days)"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "duplicate renewal replay does not extend twice",
+      "ok": true,
+      "detail": "action=duplicate_ignored"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "cancellation -> Keygen license SUSPENDED",
+      "ok": true,
+      "detail": "status=SUSPENDED, suspended=true"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "compiled binary: activating suspended key is blocked",
+      "ok": true,
+      "detail": "exit=2 mercy-verify license: license error: License key rejected (SUSPENDED): is suspended"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "fixed source client: already-activated install is blocked after suspension and cached license cleared",
+      "ok": true,
+      "detail": "status exit=1 License Status Active: NO Tier: unlicensed Mode: keygen_online Detail: This license has been suspended (subscription cancelled or paused). | deepscan exit=2 | cache exists=false"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "compiled binary (v1.0.0 as built): status of already-activated install after suspension",
+      "ok": true,
+      "detail": "exit=1 License Status Active: NO Tier: unlicensed Mode: none Detail: No active license. Activate a license key or import an offline Enterprise .lic file. (informational: cached license inside 7-day offline grace)"
+    },
+    {
+      "plan": "deepscan_monthly",
+      "step": "informational: deepscan on cached install after suspension",
+      "ok": true,
+      "detail": "exit=2"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "checkout -> Keygen license created",
+      "ok": true,
+      "detail": "HTTP 200, action=license_created, license=27530d85-c225-4c3b-8e70-827ae7ee6cfc"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "license is under the correct policy",
+      "ok": true,
+      "detail": "policy=3f2b530f-afe7-4cf0-97de-0239c74171d8 expected=3f2b530f-afe7-4cf0-97de-0239c74171d8 (DeepScan Annual)"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "license metadata stores Stripe ids, email, tier",
+      "ok": true,
+      "detail": "tier=deepscan, sub=sub_test_e2e-1797956915457_deepscan_annual"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "Brevo email payload captured (sink) with key, plan, activation command",
+      "ok": true,
+      "detail": "subject=\"Your DeepScan Annual license key - Mercy Systems\", to=licensing-test+deepscan_annual@example.com, sender=danny@mercysystems.com"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "duplicate webhook replay does not mint a second key or resend email",
+      "ok": true,
+      "detail": "action=duplicate_ignored, licenses for session=1, emails=1"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "compiled binary: license activate",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: deepscan Mode: keygen_online Customer: DeepScan Annual - licensing-test+deepscan_annual@example.com Expires: 2027-12-22T21:08:38.282Z Grace End: 2026-12-29T16:28:46Z D"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "compiled binary: license status shows tier deepscan",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: deepscan Mode: keygen_online Customer: DeepScan Annual - licensing-test+deepscan_annual@example.com Expires: 2027-12-22T21:08:38.282Z Grace End: 2026-12-29T16:28:46Z Detail: Licensed (dee"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "compiled binary: deepscan allowed",
+      "ok": true,
+      "detail": "exit=1 "
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "compiled binary: resolve blocked for DeepScan tier",
+      "ok": true,
+      "detail": "exit=2 mercy-verify resolve: license error: Resolve requires a DeepScan + Resolve Suite or Enterprise license (current tier: deepscan)."
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "renewal -> Keygen expiry extended",
+      "ok": true,
+      "detail": "before=2027-12-22T21:08:38.282Z after=2028-12-23T01:48:32.282Z (+366.19 days, policy duration 365 days)"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "duplicate renewal replay does not extend twice",
+      "ok": true,
+      "detail": "action=duplicate_ignored"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "cancellation -> Keygen license SUSPENDED",
+      "ok": true,
+      "detail": "status=SUSPENDED, suspended=true"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "compiled binary: activating suspended key is blocked",
+      "ok": true,
+      "detail": "exit=2 mercy-verify license: license error: License key rejected (SUSPENDED): is suspended"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "fixed source client: already-activated install is blocked after suspension and cached license cleared",
+      "ok": true,
+      "detail": "status exit=1 License Status Active: NO Tier: unlicensed Mode: keygen_online Detail: This license has been suspended (subscription cancelled or paused). | deepscan exit=2 | cache exists=false"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "compiled binary (v1.0.0 as built): status of already-activated install after suspension",
+      "ok": true,
+      "detail": "exit=1 License Status Active: NO Tier: unlicensed Mode: none Detail: No active license. Activate a license key or import an offline Enterprise .lic file. (informational: cached license inside 7-day offline grace)"
+    },
+    {
+      "plan": "deepscan_annual",
+      "step": "informational: deepscan on cached install after suspension",
+      "ok": true,
+      "detail": "exit=2"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "checkout -> Keygen license created",
+      "ok": true,
+      "detail": "HTTP 200, action=license_created, license=4280c132-394e-4c34-8fa2-f655edfe7751"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "license is under the correct policy",
+      "ok": true,
+      "detail": "policy=f4368543-5a0e-42e8-9c2c-38fcaac8c9b3 expected=f4368543-5a0e-42e8-9c2c-38fcaac8c9b3 (DeepScan + Resolve Suite Monthly)"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "license metadata stores Stripe ids, email, tier",
+      "ok": true,
+      "detail": "tier=suite, sub=sub_test_e2e-1797956915457_suite_monthly"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "Brevo email payload captured (sink) with key, plan, activation command",
+      "ok": true,
+      "detail": "subject=\"Your DeepScan + Resolve Suite Monthly license key - Mercy Systems\", to=licensing-test+suite_monthly@example.com, sender=danny@mercysystems.com"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "duplicate webhook replay does not mint a second key or resend email",
+      "ok": true,
+      "detail": "action=duplicate_ignored, licenses for session=1, emails=1"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "compiled binary: license activate",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: suite Mode: keygen_online Customer: DeepScan + Resolve Suite Monthly - licensing-test+suite_monthly@example.com Expires: 2027-01-21T16:28:52.192Z Grace End: 2026-12-29"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "compiled binary: license status shows tier suite",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: suite Mode: keygen_online Customer: DeepScan + Resolve Suite Monthly - licensing-test+suite_monthly@example.com Expires: 2027-01-21T16:28:52.192Z Grace End: 2026-12-29T16:28:54Z Detail: L"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "compiled binary: deepscan allowed",
+      "ok": true,
+      "detail": "exit=1 "
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "compiled binary: resolve allowed for Suite tier",
+      "ok": true,
+      "detail": "exit=0 "
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "renewal -> Keygen expiry extended",
+      "ok": true,
+      "detail": "before=2027-01-21T16:28:52.192Z after=2027-02-20T16:28:52.192Z (+30.00 days, policy duration 30 days)"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "duplicate renewal replay does not extend twice",
+      "ok": true,
+      "detail": "action=duplicate_ignored"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "cancellation -> Keygen license SUSPENDED",
+      "ok": true,
+      "detail": "status=SUSPENDED, suspended=true"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "compiled binary: activating suspended key is blocked",
+      "ok": true,
+      "detail": "exit=2 mercy-verify license: license error: License key rejected (SUSPENDED): is suspended"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "fixed source client: already-activated install is blocked after suspension and cached license cleared",
+      "ok": true,
+      "detail": "status exit=1 License Status Active: NO Tier: unlicensed Mode: keygen_online Detail: This license has been suspended (subscription cancelled or paused). | deepscan exit=2 | cache exists=false"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "compiled binary (v1.0.0 as built): status of already-activated install after suspension",
+      "ok": true,
+      "detail": "exit=1 License Status Active: NO Tier: unlicensed Mode: none Detail: No active license. Activate a license key or import an offline Enterprise .lic file. (informational: cached license inside 7-day offline grace)"
+    },
+    {
+      "plan": "suite_monthly",
+      "step": "informational: deepscan on cached install after suspension",
+      "ok": true,
+      "detail": "exit=2"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "checkout -> Keygen license created",
+      "ok": true,
+      "detail": "HTTP 200, action=license_created, license=9a1e3371-b262-4d5a-9922-3710df44b7b8"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "license is under the correct policy",
+      "ok": true,
+      "detail": "policy=7446b816-8e84-46af-9482-144de2b23ff3 expected=7446b816-8e84-46af-9482-144de2b23ff3 (DeepScan + Resolve Suite Annual)"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "license metadata stores Stripe ids, email, tier",
+      "ok": true,
+      "detail": "tier=suite, sub=sub_test_e2e-1797956915457_suite_annual"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "Brevo email payload captured (sink) with key, plan, activation command",
+      "ok": true,
+      "detail": "subject=\"Your DeepScan + Resolve Suite Annual license key - Mercy Systems\", to=licensing-test+suite_annual@example.com, sender=danny@mercysystems.com"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "duplicate webhook replay does not mint a second key or resend email",
+      "ok": true,
+      "detail": "action=duplicate_ignored, licenses for session=1, emails=1"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "compiled binary: license activate",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: suite Mode: keygen_online Customer: DeepScan + Resolve Suite Annual - licensing-test+suite_annual@example.com Expires: 2027-12-22T21:08:56.944Z Grace End: 2026-12-29T1"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "compiled binary: license status shows tier suite",
+      "ok": true,
+      "detail": "License Status Active: YES Tier: suite Mode: keygen_online Customer: DeepScan + Resolve Suite Annual - licensing-test+suite_annual@example.com Expires: 2027-12-22T21:08:56.944Z Grace End: 2026-12-29T16:29:05Z Detail: Lic"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "compiled binary: deepscan allowed",
+      "ok": true,
+      "detail": "exit=1 "
+    },
+    {
+      "plan": "suite_annual",
+      "step": "compiled binary: resolve allowed for Suite tier",
+      "ok": true,
+      "detail": "exit=0 "
+    },
+    {
+      "plan": "suite_annual",
+      "step": "renewal -> Keygen expiry extended",
+      "ok": true,
+      "detail": "before=2027-12-22T21:08:56.944Z after=2028-12-23T01:48:50.944Z (+366.19 days, policy duration 365 days)"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "duplicate renewal replay does not extend twice",
+      "ok": true,
+      "detail": "action=duplicate_ignored"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "cancellation -> Keygen license SUSPENDED",
+      "ok": true,
+      "detail": "status=SUSPENDED, suspended=true"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "compiled binary: activating suspended key is blocked",
+      "ok": true,
+      "detail": "exit=2 mercy-verify license: license error: License key rejected (SUSPENDED): is suspended"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "fixed source client: already-activated install is blocked after suspension and cached license cleared",
+      "ok": true,
+      "detail": "status exit=1 License Status Active: NO Tier: unlicensed Mode: keygen_online Detail: This license has been suspended (subscription cancelled or paused). | deepscan exit=2 | cache exists=false"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "compiled binary (v1.0.0 as built): status of already-activated install after suspension",
+      "ok": true,
+      "detail": "exit=1 License Status Active: NO Tier: unlicensed Mode: none Detail: No active license. Activate a license key or import an offline Enterprise .lic file. (informational: cached license inside 7-day offline grace)"
+    },
+    {
+      "plan": "suite_annual",
+      "step": "informational: deepscan on cached install after suspension",
+      "ok": true,
+      "detail": "exit=2"
+    },
+    {
+      "plan": "all",
+      "step": "temporary Keygen test licenses deleted",
+      "ok": true,
+      "detail": "deleted 4 license(s); remaining=0"
+    }
+  ]
+}

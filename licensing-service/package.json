@@ -1,0 +1,18 @@
+{
+  "name": "mercy-deepscan-licensing-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stripe -> Keygen -> Brevo licensing webhook service for Mercy Systems DeepScan & Resolve (DigitalOcean App Platform service)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "nodemailer": "^10.1.7"
+  }
+}
