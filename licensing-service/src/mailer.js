@@ -83,11 +83,28 @@ function buildBrevoPayload({ email, to, toName, senderEmail, senderName }) {
 
 /**
  * Mailer modes:
- *   brevo - POST the payload to Brevo.
+ *   smtp  - Send via SMTP (e.g. Brevo SMTP relay, no IP allowlist needed).
+ *   brevo - POST the payload to Brevo HTTPS API.
  *   sink  - dry run: record the exact Brevo payload to a JSONL file, send nothing.
  */
-function createMailer(cfg, { fetchImpl = (...a) => globalThis.fetch(...a), log = console } = {}) {
+function createMailer(cfg, { fetchImpl = (...a) => globalThis.fetch(...a), smtpTransport = null, log = console } = {}) {
   const e = cfg.email;
+  let transport = smtpTransport;
+  function getSmtpTransport() {
+    if (transport) return transport;
+    if (!e.smtp || !e.smtp.host || !e.smtp.user || !e.smtp.pass) {
+      throw new Error('SMTP_HOST, SMTP_USER, and SMTP_PASS must be configured for SMTP mode.');
+    }
+    const nodemailer = require('nodemailer');
+    transport = nodemailer.createTransport({
+      host: e.smtp.host,
+      port: e.smtp.port,
+      secure: Boolean(e.smtp.secure),
+      auth: { user: e.smtp.user, pass: e.smtp.pass },
+    });
+    return transport;
+  }
+
   return {
     mode: e.mode,
     async send({ to, toName, email }) {
@@ -96,6 +113,20 @@ function createMailer(cfg, { fetchImpl = (...a) => globalThis.fetch(...a), log =
         fs.mkdirSync(path.dirname(e.sinkFile), { recursive: true });
         fs.appendFileSync(e.sinkFile, JSON.stringify({ recorded_at: new Date().toISOString(), endpoint: e.brevoApiUrl, payload }) + '\n');
         return { delivered: false, mode: 'sink', payload };
+      }
+      if (e.mode === 'smtp') {
+        const t = getSmtpTransport();
+        const info = await t.sendMail({
+          from: e.smtp.from,
+          to: toName ? `"${String(toName).replace(/"/g, '')}" <${to}>` : to,
+          replyTo: e.smtp.replyTo || undefined,
+          subject: email.subject,
+          text: email.text,
+          html: email.html,
+        });
+        const messageId = info && info.messageId;
+        log.info?.(`[email] sent via SMTP messageId=${messageId}`);
+        return { delivered: true, mode: 'smtp', messageId, payload };
       }
       if (!e.brevoApiKey) throw new Error('BREVO_API_KEY is not configured.');
       const res = await fetchImpl(e.brevoApiUrl, {

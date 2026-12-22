@@ -138,3 +138,45 @@ test('email mentions plan and desktop activation', () => {
   assert.ok(e.text.includes('mercy-verify license activate ABC'));
   assert.ok(e.html.includes('desktop app'));
 });
+
+test('mailer auto-selects smtp when SMTP env vars are set and sends via transport', async () => {
+  const cfg = loadConfig({
+    SMTP_HOST: 'smtp-relay.brevo.com',
+    SMTP_PORT: '2525',
+    SMTP_SECURE: 'false',
+    SMTP_USER: 'user@smtp-brevo.com',
+    SMTP_PASS: 'test-pass',
+    SMTP_FROM: 'Mercy Systems <licenses@mercysystems.com>',
+    SMTP_REPLY_TO: 'danny@mercysystems.com',
+  });
+  assert.equal(cfg.email.mode, 'smtp');
+  assert.equal(cfg.email.smtp.host, 'smtp-relay.brevo.com');
+  assert.equal(cfg.email.smtp.port, 2525);
+  assert.equal(cfg.email.smtp.secure, false);
+
+  const sent = [];
+  const fakeTransport = {
+    async sendMail(msg) {
+      sent.push(msg);
+      return { messageId: '<smtp-test-1@mercysystems.com>' };
+    },
+  };
+  const { createMailer, buildLicenseEmail } = require('../src/mailer');
+  const mailer = createMailer(cfg, { smtpTransport: fakeTransport, log: { info() {} } });
+  const email = buildLicenseEmail({
+    plan: cfg.plans.suite_monthly,
+    licenseKey: 'TEST-KEY-1234',
+    customerName: 'Ada Lovelace',
+    downloadUrl: cfg.email.downloadUrl,
+    supportEmail: cfg.email.supportEmail,
+  });
+  const res = await mailer.send({ to: 'ada@example.com', toName: 'Ada Lovelace', email });
+  assert.equal(res.delivered, true);
+  assert.equal(res.mode, 'smtp');
+  assert.equal(res.messageId, '<smtp-test-1@mercysystems.com>');
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].from, 'Mercy Systems <licenses@mercysystems.com>');
+  assert.equal(sent[0].replyTo, 'danny@mercysystems.com');
+  assert.match(sent[0].to, /ada@example\.com/);
+  assert.match(sent[0].text, /TEST-KEY-1234/);
+});

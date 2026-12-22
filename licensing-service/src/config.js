@@ -37,7 +37,12 @@ function loadConfig(env = process.env) {
     if (testLink) linkToPlan.set(testLink, key);
   }
 
-  const emailMode = (env.EMAIL_MODE || 'brevo').toLowerCase();
+  const smtpConfigured = Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS);
+  const explicitMode = (env.EMAIL_MODE || '').toLowerCase().trim();
+  const emailMode = explicitMode || (smtpConfigured ? 'smtp' : 'brevo');
+  const senderEmail = env.EMAIL_SENDER || env.BREVO_SENDER_EMAIL || 'danny@mercysystems.com';
+  const senderName = env.EMAIL_SENDER_NAME || env.BREVO_SENDER_NAME || 'Mercy Systems';
+
   return {
     port: Number(env.PORT || 8080),
     stripe: {
@@ -52,11 +57,20 @@ function loadConfig(env = process.env) {
       adminToken: env.KEYGEN_ADMIN_TOKEN || '',
     },
     email: {
-      mode: emailMode, // 'brevo' | 'sink'
+      mode: emailMode, // 'smtp' | 'brevo' | 'sink'
       brevoApiKey: env.BREVO_API_KEY || '',
       brevoApiUrl: env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email',
-      senderEmail: env.EMAIL_SENDER || 'danny@mercysystems.com',
-      senderName: env.EMAIL_SENDER_NAME || 'Mercy Systems',
+      senderEmail,
+      senderName,
+      smtp: {
+        host: env.SMTP_HOST || '',
+        port: Number(env.SMTP_PORT || 2525),
+        secure: String(env.SMTP_SECURE || 'false').toLowerCase() === 'true',
+        user: env.SMTP_USER || '',
+        pass: env.SMTP_PASS || '',
+        from: env.SMTP_FROM || `${senderName} <${senderEmail}>`,
+        replyTo: env.SMTP_REPLY_TO || senderEmail,
+      },
       sinkFile: env.EMAIL_SINK_FILE || path.join(__dirname, '..', 'data', 'email-sink.jsonl'),
       downloadUrl: env.DOWNLOAD_URL || 'https://mercysystems.com/#downloads',
       supportEmail: env.SUPPORT_EMAIL || 'danny@mercysystems.com',

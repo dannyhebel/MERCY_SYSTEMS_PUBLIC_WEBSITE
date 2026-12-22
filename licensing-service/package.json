@@ -11,5 +11,8 @@
     "start": "node src/server.js",
     "test": "node --test --test-concurrency=1 test/*.test.js"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "nodemailer": "^10.1.7"
+  }
 }
