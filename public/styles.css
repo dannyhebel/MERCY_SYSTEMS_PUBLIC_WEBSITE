@@ -141,6 +141,9 @@ td.num{font-family:var(--mono);white-space:nowrap}
 .record-kicker{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
 .record h3{font-size:23px}
 .record p{color:var(--muted)}
+#record .section-head{margin-left:auto;margin-right:auto;text-align:center}
+#record .record-grid{grid-template-columns:minmax(0,1fr);max-width:960px;margin:0 auto}
+#intellectual-property .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* Teams */
 .teams-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
@@ -291,3 +294,4 @@ td.num{font-family:var(--mono);white-space:nowrap}
 @media (max-width:360px){
   .download{padding:20px}
 }
+@media (max-width:760px){#intellectual-property .record-grid{grid-template-columns:minmax(0,1fr)}}

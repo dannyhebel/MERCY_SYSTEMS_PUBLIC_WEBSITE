@@ -30,8 +30,8 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
         <a href="#why">Why It Matters</a>
-        <a href="#walkthrough">Product</a>
         <a href="#record">Track Record</a>
+        <a href="#walkthrough">Product</a>
         <a href="#pricing">Pricing</a>
         <a href="#downloads">Downloads</a>
         <a href="#contact">Contact</a>
@@ -79,11 +79,37 @@
   </div>
 </div>
 
-<!-- 2. WHY IT MATTERS -->
-<section class="section" id="why" aria-labelledby="why-title">
+<!-- 2. BUILT FOR -->
+<section class="section" id="teams" aria-labelledby="teams-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">01 / Why It Matters</p>
+      <p class="eyebrow">01 / Built for High-Stakes Engineering Teams</p>
+      <h2 id="teams-title">Built for teams whose numbers have to be right.</h2>
+    </div>
+    <div class="teams-grid">
+      <ul class="team-list">
+        <li><strong>ASIC teams</strong><span>Python and C/C++ models used to design and verify chips</span></li>
+        <li><strong>Quantitative finance</strong><span>Pricing models, financial calculations, and trading systems</span></li>
+        <li><strong>Risk engineering</strong><span>Risk models, exposure calculations, and threshold checks</span></li>
+        <li><strong>Engineering simulation</strong><span>Robotics, aerospace, control systems, and verification teams</span></li>
+        <li><strong>Thermal &amp; physics simulation</strong><span>Long-running numerical models and boundary calculations</span></li>
+        <li><strong>Defense &amp; air-gapped labs</strong><span>Secure environments with no network access</span></li>
+      </ul>
+      <div class="secure-grid">
+        <article class="secure"><h3>Zero cloud uploads</h3><p>All analysis runs locally in the compiled native binary. No source code, inputs, or results are transmitted.</p></article>
+        <article class="secure"><h3>Zero source code leaves the workstation</h3><p>Reports and patches are written to local files that your team controls.</p></article>
+        <article class="secure"><h3>Air-gapped licensing</h3><p>Enterprise deployments can use cryptographically signed offline <code>.lic</code> license files, with no online activation required.</p></article>
+        <article class="secure"><h3>Pipeline ready</h3><p>A command-line runner with clear exit codes fits automated engineering and continuous-integration pipelines.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHY IT MATTERS -->
+<section class="section section-alt" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">02 / Why It Matters</p>
       <h2 id="why-title">Rounding error is small. Over a long run, it is not.</h2>
     </div>
     <div class="why-grid">
@@ -111,11 +137,30 @@
   </div>
 </section>
 
-<!-- 3. LIVE PRODUCT WALKTHROUGH -->
+<!-- 4. TRACK RECORD -->
+<section class="section" id="record" aria-labelledby="record-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">03 / Proven Technical Track Record</p>
+      <h2 id="record-title">Exact-arithmetic work, on the public record.</h2>
+    </div>
+    <div class="record-grid">
+      <article class="record">
+        <p class="record-kicker">Merged open-source contribution</p>
+        <h3>Exponent overflow fix in Eric Lagergren's decimal library for Go</h3>
+        <p>Mercy Systems identified and developed a correction for an exponent overflow defect in <code>SetString</code>, which parses numbers written as text, including those with extreme scientific-notation exponents. Eric Lagergren's <code>decimal</code> library is used by over 1,300 GitHub projects.</p>
+        <p>The repository owner independently tested 400,000 targeted numerical inputs around exponent boundaries and identified approximately 70,000 previously incorrect results. Mercy Systems' corrective implementation was accepted unchanged and merged through PR #312, with formal co-author credit and public acknowledgment from the repository owner.</p>
+        <a class="text-link" href="https://github.com/ericlagergren/decimal/pull/312" target="_blank" rel="noopener noreferrer">View merged PR #312 on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LIVE PRODUCT WALKTHROUGH -->
 <section class="section section-alt" id="walkthrough" aria-labelledby="walk-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">02 / Live Product Walkthrough</p>
+      <p class="eyebrow">04 / Live Product Walkthrough</p>
       <h2 id="walk-title">DeepScan finds it. Resolve fixes it and proves the fix.</h2>
       <p class="section-sub">Real screens from the running desktop application, analyzing a 1,000-step attitude control loop.</p>
     </div>
@@ -164,62 +209,6 @@
             <tr><th scope="row">Thermal boundary calculation (C++)</th><td>Two cancellation sites and a false threshold trigger</td><td class="num">7.90e-11</td><td class="num">2.36e-19</td><td><span class="pill pass">334,000,000x reduction · PASS</span></td></tr>
           </tbody>
         </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4. TRACK RECORD -->
-<section class="section" id="record" aria-labelledby="record-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">03 / Proven Technical Track Record</p>
-      <h2 id="record-title">Exact-arithmetic work, on the public record.</h2>
-    </div>
-    <div class="record-grid">
-      <article class="record">
-        <p class="record-kicker">Merged open-source contribution</p>
-        <h3>Exponent overflow fix in Eric Lagergren's decimal library for Go</h3>
-        <p>Mercy Systems identified and developed a correction for an exponent overflow defect in <code>SetString</code>, which parses numbers written as text, including those with extreme scientific-notation exponents. Eric Lagergren's <code>decimal</code> library is used by over 1,300 GitHub projects.</p>
-        <p>The repository owner independently tested 400,000 targeted numerical inputs around exponent boundaries and identified approximately 70,000 previously incorrect results. Mercy Systems' corrective implementation was accepted unchanged and merged through PR #312, with formal co-author credit and public acknowledgment from the repository owner.</p>
-        <a class="text-link" href="https://github.com/ericlagergren/decimal/pull/312" target="_blank" rel="noopener noreferrer">View merged PR #312 on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-      </article>
-      <article class="record" id="cespy-v2">
-        <p class="record-kicker">Proprietary technology</p>
-        <h3>CESPy V2</h3>
-        <p>CESPy V2 is owned by Danny Hebel, an individual operating as Mercy Systems, a Tennessee sole proprietorship, and is protected as a trade secret. It executes multi-case workloads at a fraction of the memory footprint V1 requires and is available only inside DeepScan &amp; Resolve.</p>
-        <a class="text-link" href="terms.html">View our trade-secret terms</a>
-      </article>
-      <article class="record">
-        <p class="record-kicker">Open-source V1 library</p>
-        <h3>CESPy V1 on PyPI</h3>
-        <p>Although CESPy V2 is our proprietary engine inside DeepScan &amp; Resolve, executing multi-case workloads at a fraction of the memory footprint V1 requires alongside automated scanning and defect remediation, CESPy V1 is our public, open-source Python library for standalone exact arithmetic on PyPI.</p>
-        <a class="text-link" href="https://pypi.org/project/cespy/" target="_blank" rel="noopener noreferrer">pypi.org/project/cespy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 5. BUILT FOR -->
-<section class="section section-alt" id="teams" aria-labelledby="teams-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">04 / Built for High-Stakes Engineering Teams</p>
-      <h2 id="teams-title">Your code never leaves your workstation.</h2>
-    </div>
-    <div class="teams-grid">
-      <ul class="team-list">
-        <li><strong>Quantitative finance</strong><span>Pricing models, financial calculations, and trading systems</span></li>
-        <li><strong>Risk engineering</strong><span>Risk models, exposure calculations, and threshold checks</span></li>
-        <li><strong>Engineering simulation</strong><span>Robotics, aerospace, control systems, and verification teams</span></li>
-        <li><strong>Thermal &amp; physics simulation</strong><span>Long-running numerical models and boundary calculations</span></li>
-        <li><strong>Defense &amp; air-gapped labs</strong><span>Secure environments with no network access</span></li>
-      </ul>
-      <div class="secure-grid">
-        <article class="secure"><h3>Zero cloud uploads</h3><p>All analysis runs locally in the compiled native binary. No source code, inputs, or results are transmitted.</p></article>
-        <article class="secure"><h3>Zero source code leaves the workstation</h3><p>Reports and patches are written to local files that your team controls.</p></article>
-        <article class="secure"><h3>Air-gapped licensing</h3><p>Enterprise deployments can use cryptographically signed offline <code>.lic</code> license files, with no online activation required.</p></article>
-        <article class="secure"><h3>Pipeline ready</h3><p>A command-line runner with clear exit codes fits automated engineering and continuous-integration pipelines.</p></article>
       </div>
     </div>
   </div>
@@ -322,11 +311,35 @@
   </div>
 </section>
 
-<!-- 8. CONTACT -->
-<section class="section" id="contact" aria-labelledby="contact-title">
+<!-- 8. INTELLECTUAL PROPERTY -->
+<section class="section" id="intellectual-property" aria-labelledby="intellectual-property-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">07 / Intellectual Property</p>
+      <h2 id="intellectual-property-title">Proprietary CESPy V2 and open-source CESPy V1.</h2>
+    </div>
+    <div class="record-grid">
+      <article class="record" id="cespy-v2">
+        <p class="record-kicker">Proprietary technology</p>
+        <h3>CESPy V2</h3>
+        <p>CESPy V2 is owned by Danny Hebel, an individual operating as Mercy Systems, a Tennessee sole proprietorship, and is protected as a trade secret. It executes multi-case workloads at a fraction of the memory footprint V1 requires and is available only inside DeepScan &amp; Resolve.</p>
+        <a class="text-link" href="terms.html">View our trade-secret terms</a>
+      </article>
+      <article class="record">
+        <p class="record-kicker">Open-source V1 library</p>
+        <h3>CESPy V1 on PyPI</h3>
+        <p>Although CESPy V2 is our proprietary engine inside DeepScan &amp; Resolve, executing multi-case workloads at a fraction of the memory footprint V1 requires alongside automated scanning and defect remediation, CESPy V1 is our public, open-source Python library for standalone exact arithmetic on PyPI.</p>
+        <a class="text-link" href="https://pypi.org/project/cespy/" target="_blank" rel="noopener noreferrer">pypi.org/project/cespy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CONTACT -->
+<section class="section section-alt" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div>
-      <p class="eyebrow">07 / Contact</p>
+      <p class="eyebrow">08 / Contact</p>
       <h2 id="contact-title">Talk to us about your numerical code.</h2>
       <p class="lead">Questions about DeepScan &amp; Resolve or licensing for your team? Email us directly.</p>
       <div class="hero-actions">
