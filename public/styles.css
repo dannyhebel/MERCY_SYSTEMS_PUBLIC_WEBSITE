@@ -149,7 +149,7 @@ td.num{font-family:var(--mono);white-space:nowrap}
 .billing-option[aria-pressed="true"]{background:var(--accent);color:#03101c}
 .billing-option .save{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(63,209,139,.18);color:var(--pass)}
 .billing-option[aria-pressed="true"] .save{background:rgba(3,16,28,.18);color:#03101c}
-.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .price-card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 24px 26px}
 .price-card.recommended{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px rgba(47,155,230,.14);background:linear-gradient(180deg,#11213c,var(--panel))}
 .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);margin:0;background:var(--accent);color:#03101c;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:999px;white-space:nowrap}
@@ -225,8 +225,10 @@ td.num{font-family:var(--mono);white-space:nowrap}
 
 /* Responsive */
 @media (max-width:1180px){
-  .pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
   .price-card h3,.price-desc{min-height:0}
+}
+@media (max-width:900px){
+  .pricing-grid{grid-template-columns:1fr;gap:26px 18px}
 }
 @media (max-width:1024px){
   .hero-grid,.why-grid,.teams-grid,.contact-grid{grid-template-columns:1fr}
