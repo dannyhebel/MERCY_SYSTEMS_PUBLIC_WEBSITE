@@ -270,3 +270,24 @@ td.num{font-family:var(--mono);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 
 @media (max-width:760px){.hash{white-space:normal;overflow-wrap:anywhere;word-break:break-all}}
+
+@media (max-width:760px){
+  .download-grid{grid-template-columns:minmax(0,1fr)}
+  .dl-status{width:100%}
+  .footer-bottom .policy-nav{flex-wrap:wrap;gap:8px 18px;max-width:100%}
+  .footer-bottom .policy-nav a{white-space:nowrap}
+}
+@media (max-width:1180px){
+  .dl-head{flex-wrap:wrap;gap:6px 12px}
+  .dl-head .pill{white-space:normal;max-width:100%}
+}
+@media (min-width:761px) and (max-width:1239px){
+  .dl-meta{grid-template-columns:minmax(0,1fr)}
+  .hash{white-space:normal;overflow-wrap:anywhere;word-break:break-all}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .footer-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.5fr);gap:24px}
+}
+@media (max-width:360px){
+  .download{padding:20px}
+}
