@@ -214,6 +214,32 @@
   </div>
 </section>
 
+<!-- 5b. NEW IN v1.1 -->
+<section class="section" id="v1-1" aria-labelledby="v11-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Coming in v1.1 <span class="pill pending">Linux v1.1.0</span></p>
+      <h2 id="v11-title">DeepScan finds numerical errors in places other tools can&rsquo;t reach, and proves them.</h2>
+      <p class="section-sub">New in v1.1: a layered scan that keeps checking where standard numerical tools stop.</p>
+    </div>
+    <div class="v11-copy">
+      <p class="lead">DeepScan runs a fast standard check first, covering the everyday math that standard tools handle well. Where those tools overflow, return zero, or can&rsquo;t tell, CESPy&nbsp;V2 automatically takes over and returns proven correct ranges. That includes calculations that pass through square roots, logarithms, exponentials, sine, and cosine on extreme-scale numbers, where a tiny detail sits beside an enormous one.</p>
+      <p>DeepScan shows your program&rsquo;s answer next to the proven correct range, so your team sees exactly where the math goes wrong and by how much. Resolve then offers a safer form of the formula, and the corrected code stays readable for your engineers.</p>
+    </div>
+    <div class="feature-grid v11-steps">
+      <article class="feature"><h3>1. Fast standard check</h3><p>Standard numerical checks scan your code first and handle the cases they can, quickly.</p></article>
+      <article class="feature"><h3>2. CESPy V2 takes over</h3><p>Wherever the standard check overflows, returns zero, or can&rsquo;t tell, CESPy V2 computes a proven correct range automatically.</p></article>
+      <article class="feature"><h3>3. DeepScan reports</h3><p>Each finding shows the program&rsquo;s answer beside the proven correct range.</p></article>
+      <article class="feature"><h3>4. Resolve corrects</h3><p>Resolve offers a safer form of the formula for the risky calculation.</p></article>
+    </div>
+    <div class="benchmark">
+      <p class="record-kicker">Benchmark on constructed test equations</p>
+      <p>On six extreme-scale-gap test equations written for this comparison, a leading free proven-math library failed all six at its normal settings. It needed 1.7 to 3.3 million bits of precision to match, and even then it ran 3 to 3,600 times slower and used 18 to 344 times more memory than CESPy&nbsp;V2.</p>
+    </div>
+    <p class="dl-note">These v1.1 capabilities are coming in Linux v1.1.0. The current download is v1.0.0.</p>
+  </div>
+</section>
+
 <!-- 6. PRICING -->
 <section class="section" id="pricing" aria-labelledby="pricing-title">
   <div class="wrap">
@@ -306,6 +332,7 @@
         <h3>Windows x86_64 Native Installer</h3>
         <p class="dl-status">Signed Windows x86_64 installer is undergoing Microsoft Artifact Signing verification and will be published here upon approval.</p>
         <p class="dl-note">The signed installer and its SHA-256 checksum will be available for direct download here once signing is finalized.</p>
+        <p class="dl-note">Linux v1.1.0, with the layered CESPy V2 scan, is coming. The current Linux download is v1.0.0.</p>
       </article>
     </div>
   </div>
@@ -322,13 +349,13 @@
       <article class="record" id="cespy-v2">
         <p class="record-kicker">Proprietary technology</p>
         <h3>CESPy V2</h3>
-        <p>CESPy V2 is owned by Danny Hebel, an individual operating as Mercy Systems, a Tennessee sole proprietorship, and is protected as a trade secret. It executes multi-case workloads at a fraction of the memory footprint V1 requires and is available only inside DeepScan &amp; Resolve.</p>
+        <p>CESPy V2 is owned by Danny Hebel, an individual operating as Mercy Systems, a Tennessee sole proprietorship, and is protected as a trade secret. It powers the exact reference checks inside DeepScan &amp; Resolve and is available only there.</p>
         <a class="text-link" href="terms.html">View our trade-secret terms</a>
       </article>
       <article class="record">
         <p class="record-kicker">Open-source V1 library</p>
         <h3>CESPy V1 on PyPI</h3>
-        <p>Although CESPy V2 is our proprietary engine inside DeepScan &amp; Resolve, executing multi-case workloads at a fraction of the memory footprint V1 requires alongside automated scanning and defect remediation, CESPy V1 is our public, open-source Python library for standalone exact arithmetic on PyPI.</p>
+        <p>CESPy V2 is our proprietary engine inside DeepScan &amp; Resolve, where it works alongside automated scanning and defect remediation. CESPy V1 is our public, open-source Python library for standalone exact arithmetic on PyPI.</p>
         <a class="text-link" href="https://pypi.org/project/cespy/" target="_blank" rel="noopener noreferrer">pypi.org/project/cespy <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
       </article>
     </div>
